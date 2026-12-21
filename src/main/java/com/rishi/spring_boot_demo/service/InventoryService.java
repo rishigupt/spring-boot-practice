@@ -2,7 +2,7 @@ package com.rishi.spring_boot_demo.service;
 
 import com.rishi.spring_boot_demo.domain.Product;
 import com.rishi.spring_boot_demo.repository.ProductRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import com.rishi.spring_boot_demo.dto.ProductResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
@@ -23,6 +23,12 @@ public class InventoryService {
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
         product.reserve(quantity);
         return new ProductResponse(product.getId(), product.getName(), product.getStock());
+    }
+
+    @Transactional
+    public ProductResponse createProduct(String name, int stock) {
+        Product saved = productRepository.save(new Product (name, stock));
+        return new ProductResponse(saved.getId(), saved.getName(), saved.getStock());
     }
     
 

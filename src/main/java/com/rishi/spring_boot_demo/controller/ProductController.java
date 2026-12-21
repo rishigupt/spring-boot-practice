@@ -9,6 +9,9 @@ import com.rishi.spring_boot_demo.dto.ProductResponse;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
+import com.rishi.spring_boot_demo.dto.CreateProductRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 
 @RestController
 @RequestMapping("/api/v1/products")
@@ -21,10 +24,13 @@ public class ProductController {
     }
 
     @PostMapping("{id}/reservations")
-    public ProductResponse reserve(@PathVariable Long id, @RequestBody @Valid ReserveRequest request){
-        
-        return  inventoryService.reserveStock(id, request.quantity());
+    public ProductResponse reserve(@PathVariable Long id, @RequestBody @Valid ReserveRequest reserveRequest){
+        return  inventoryService.reserveStock(id, reserveRequest.quantity());
     }
 
-
+    @PostMapping
+    public ResponseEntity<ProductResponse> create (@RequestBody @Valid CreateProductRequest productRequest){
+        ProductResponse created = inventoryService.createProduct(productRequest.name(), productRequest.stock());
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
 }

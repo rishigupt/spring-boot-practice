@@ -27,8 +27,11 @@ public class Product {
 
 
     public void reserve(int quantity){
+        if  (quantity <= 0) {
+            throw new IllegalArgumentException("Quantity to reserve must be positive");
+        }
         if (this.stock < quantity) {
-            throw new IllegalArgumentException("Not enough stock available");
+            throw new IllegalStateException("Not enough stock available");
         }
         this.stock -= quantity;
     }
